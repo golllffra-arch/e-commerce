@@ -58,6 +58,11 @@ export default async function ProductDetailPage({
     user: { name: r.user.name },
   }));
 
+  const TONES = ["bg-[#6d1f2b]", "bg-[#a0202f]", "bg-amber-600", "bg-sky-700"];
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) hash = (hash + slug.charCodeAt(i)) % 97;
+  const tone = product.category === "CUSTOM" ? TONES[3] : TONES[hash % 3];
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
       <nav className="mb-6 text-sm text-stone-500">
@@ -72,14 +77,14 @@ export default async function ProductDetailPage({
 
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="space-y-4">
-          <div className="relative aspect-square overflow-hidden rounded-3xl border border-stone-200 bg-white">
+          <div className={`relative aspect-square overflow-hidden rounded-3xl ${tone}`}>
             <Image
               src={images[0]}
               alt={product.title}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain p-12"
             />
           </div>
           {images.length > 1 && (
