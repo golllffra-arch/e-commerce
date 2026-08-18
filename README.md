@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DashainTees 🪁🪔
 
-## Getting Started
+E-commerce for a Nepali custom t-shirt printing business — festival-themed
+(Dashain + Tihar) tees, sold only in Kathmandu / Bhaktapur / Lalitpur.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + React 19 + Tailwind CSS v4
+- **PostgreSQL + Prisma** (SQLite for zero-setup local dev — same schema)
+- Custom **JWT auth** (jose + bcryptjs, httpOnly cookie), guest carts with
+  merge-on-login
+- **Fabric.js** in-browser design tool with t-shirt mockup
+- **eSewa + Khalti** sandbox integrations, **COD** default
+- Zod validation, magic-byte upload checks, rate-limited auth endpoints
+
+## Quick start
 
 ```bash
+npm install
+cp .env.example .env
+npm run db:migrate
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Store: http://localhost:3000
+- Admin: http://localhost:3000/admin — `admin@dashaintees.com.np` / `Admin@12345`
+- Docs: `docs/ARCHITECTURE.md` (schema, API, flows), `docs/DEPLOYMENT.md` (prod)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Purpose |
+|---|---|
+| `npm run dev` | dev server |
+| `npm run build` / `start` | production build / serve |
+| `npm run typecheck` | tsc |
+| `npm run lint` | eslint |
+| `npm run db:migrate` | prisma migrate dev |
+| `npm run db:seed` | admin + sample products |
+| `npm run db:studio` | prisma studio |
 
-## Learn More
+## Payment sandboxes
 
-To learn more about Next.js, take a look at the following resources:
+Set `PAYMENT_ENV=dev` (default) with:
+- `KHALTI_SECRET_KEY` — secret from the Khalti dev console
+- `ESEWA_MERCHANT_CODE` — sandbox merchant code (e.g. `EPAYTEST`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Both verify payments server-side before confirming an order.
