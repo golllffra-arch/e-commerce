@@ -82,11 +82,19 @@ export default function ProductForm({ mode }: { mode: "new" | "edit" }) {
   }
 
   async function uploadImage(file: File) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Only JPG, PNG or WEBP images are allowed");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image must be 5 MB or smaller");
+      return;
+    }
     setUploading(true);
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/uploads", { method: "POST", body: fd });
+      const res = await fetch("/api/admin/uploads", { method: "POST", body: fd });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error ?? "Upload failed");

@@ -144,7 +144,7 @@ export function AddToCart({ product, sizeClass = "" }: { product: AddToCartProdu
         disabled={outOfStock}
         onClick={addToCart}
       >
-        {outOfStock ? "Sold Out" : "Add to Cart"}
+        {outOfStock ? "Sold out" : "Add to cart"}
       </Button>
     </div>
   );
